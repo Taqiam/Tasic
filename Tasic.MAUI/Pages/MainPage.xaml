@@ -1,0 +1,552 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Tasic.MAUI.Pages.MainPage"
+             xmlns:models="clr-namespace:Tasic.MAUI.Models"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             BackgroundColor="{StaticResource BackgroundDark}">
+
+    <Grid RowDefinitions="Auto, Auto, Auto, *, Auto" RowSpacing="0">
+        
+        <!-- HEADER -->
+        <Grid Grid.Row="0" Padding="24,48,24,16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Your Library" 
+                       FontSize="28" 
+                       FontFamily="OpenSansSemibold"
+                       TextColor="{StaticResource TextPrimary}"
+                       CharacterSpacing="-0.5"/>
+                <Label x:Name="lblTrackCount"
+                       FontSize="13" 
+                       TextColor="{StaticResource TextMuted}"
+                       Text="0 tracks"/>
+            </VerticalStackLayout>
+            
+            <!-- Refresh Button -->
+            <Border Grid.Column="1" 
+                    x:Name="RefreshButton"
+                    StrokeShape="RoundRectangle 20"
+                    BackgroundColor="{StaticResource SurfaceColor}"
+                    Stroke="{StaticResource BorderSubtle}"
+                    StrokeThickness="1"
+                    HeightRequest="40"
+                    WidthRequest="40"
+                    VerticalOptions="Center">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnRefreshClicked"/>
+                </Border.GestureRecognizers>
+                <Image Source="iconrefresh.png" 
+                       HeightRequest="20"
+                       WidthRequest="20"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center">
+                    <Image.Behaviors>
+                        <toolkit:IconTintColorBehavior TintColor="{StaticResource AccentPrimary}"/>
+                    </Image.Behaviors>
+                </Image>
+            </Border>
+        </Grid>
+
+        <!-- SEARCH BAR -->
+        <Border Grid.Row="1" 
+                x:Name="SearchContainer"
+                StrokeShape="RoundRectangle 16"
+                BackgroundColor="{StaticResource SurfaceColor}"
+                Stroke="{StaticResource BorderSubtle}"
+                StrokeThickness="1"
+                Margin="24,0,24,12"
+                Padding="0"
+                HeightRequest="48">
+            
+            <Grid ColumnDefinitions="Auto, *, Auto" Padding="16,0">
+                
+                <!-- Search Icon -->
+                <Label Text="🔍" 
+                       FontSize="16" 
+                       TextColor="{StaticResource TextMuted}"
+                       VerticalOptions="Center"
+                       Margin="0,0,12,0"/>
+                
+                <!-- Search Entry -->
+                <Entry x:Name="SearchEntry"
+                       Grid.Column="1"
+                       Placeholder="Search songs, artists, albums..."
+                       PlaceholderColor="{StaticResource TextMuted}"
+                       TextColor="{StaticResource TextPrimary}"
+                       BackgroundColor="Transparent"
+                       FontSize="14"
+                       VerticalOptions="Center"
+                       TextChanged="OnSearchTextChanged"
+                       Completed="OnSearchCompleted"/>
+                
+                <!-- Clear Button -->
+                <Border x:Name="SearchClearButton"
+                        Grid.Column="2"
+                        StrokeShape="RoundRectangle 12"
+                        BackgroundColor="{StaticResource BackgroundLight}"
+                        Stroke="Transparent"
+                        HeightRequest="24"
+                        WidthRequest="24"
+                        VerticalOptions="Center"
+                        IsVisible="False">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnSearchClear"/>
+                    </Border.GestureRecognizers>
+                    <Label Text="✕" 
+                           FontSize="11" 
+                           TextColor="{StaticResource TextMuted}"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"/>
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- SORT OPTIONS BAR -->
+        <ScrollView Grid.Row="2" 
+                    Orientation="Horizontal" 
+                    HorizontalScrollBarVisibility="Never"
+                    Margin="0,0,0,12">
+            <HorizontalStackLayout Spacing="8" Padding="24,0">
+                
+                <!-- Reset Sort Button -->
+                <Border x:Name="SortResetButton"
+                        StrokeShape="RoundRectangle 16"
+                        BackgroundColor="{StaticResource SurfaceColor}"
+                        Stroke="{StaticResource BorderSubtle}"
+                        StrokeThickness="1"
+                        Padding="12,8"
+                        IsVisible="False">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnSortReset"/>
+                    </Border.GestureRecognizers>
+                    <HorizontalStackLayout Spacing="6">
+                        <Label Text="✕" 
+                               FontSize="12" 
+                               TextColor="{StaticResource AccentWarm}"
+                               VerticalOptions="Center"/>
+                        <Label Text="Reset" 
+                               FontSize="13" 
+                               FontFamily="OpenSansSemibold"
+                               TextColor="{StaticResource TextPrimary}"
+                               VerticalOptions="Center"/>
+                    </HorizontalStackLayout>
+                </Border>
+                
+                <!-- Sort by Title -->
+                <Border x:Name="SortTitleButton"
+                        StrokeShape="RoundRectangle 16"
+                        BackgroundColor="{StaticResource SurfaceColor}"
+                        Stroke="{StaticResource BorderSubtle}"
+                        StrokeThickness="1"
+                        Padding="14,8">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnSortByTitle"/>
+                    </Border.GestureRecognizers>
+                    <HorizontalStackLayout Spacing="6">
+                        <Label Text="Aa" 
+                               FontSize="12" 
+                               TextColor="{StaticResource TextMuted}"
+                               VerticalOptions="Center"/>
+                        <Label Text="Title" 
+                               FontSize="13" 
+                               TextColor="{StaticResource TextSecondary}"
+                               VerticalOptions="Center"/>
+                        <Label x:Name="SortTitleArrow"
+                               Text="" 
+                               FontSize="10" 
+                               TextColor="{StaticResource AccentPrimary}"
+                               VerticalOptions="Center"/>
+                    </HorizontalStackLayout>
+                </Border>
+                
+                <!-- Sort by Artist -->
+                <Border x:Name="SortArtistButton"
+                        StrokeShape="RoundRectangle 16"
+                        BackgroundColor="{StaticResource SurfaceColor}"
+                        Stroke="{StaticResource BorderSubtle}"
+                        StrokeThickness="1"
+                        Padding="14,8">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnSortByArtist"/>
+                    </Border.GestureRecognizers>
+                    <HorizontalStackLayout Spacing="6">
+                        <Label Text="👤" 
+                               FontSize="11" 
+                               TextColor="{StaticResource TextMuted}"
+                               VerticalOptions="Center"/>
+                        <Label Text="Artist" 
+                               FontSize="13" 
+                               TextColor="{StaticResource TextSecondary}"
+                               VerticalOptions="Center"/>
+                        <Label x:Name="SortArtistArrow"
+                               Text="" 
+                               FontSize="10" 
+                               TextColor="{StaticResource AccentPrimary}"
+                               VerticalOptions="Center"/>
+                    </HorizontalStackLayout>
+                </Border>
+                
+                <!-- Sort by Album -->
+                <Border x:Name="SortAlbumButton"
+                        StrokeShape="RoundRectangle 16"
+                        BackgroundColor="{StaticResource SurfaceColor}"
+                        Stroke="{StaticResource BorderSubtle}"
+                        StrokeThickness="1"
+                        Padding="14,8">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnSortByAlbum"/>
+                    </Border.GestureRecognizers>
+                    <HorizontalStackLayout Spacing="6">
+                        <Label Text="💿" 
+                               FontSize="11" 
+                               TextColor="{StaticResource TextMuted}"
+                               VerticalOptions="Center"/>
+                        <Label Text="Album" 
+                               FontSize="13" 
+                               TextColor="{StaticResource TextSecondary}"
+                               VerticalOptions="Center"/>
+                        <Label x:Name="SortAlbumArrow"
+                               Text="" 
+                               FontSize="10" 
+                               TextColor="{StaticResource AccentPrimary}"
+                               VerticalOptions="Center"/>
+                    </HorizontalStackLayout>
+                </Border>
+                
+                <!-- Sort by Duration -->
+                <Border x:Name="SortDurationButton"
+                        StrokeShape="RoundRectangle 16"
+                        BackgroundColor="{StaticResource SurfaceColor}"
+                        Stroke="{StaticResource BorderSubtle}"
+                        StrokeThickness="1"
+                        Padding="14,8">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnSortByDuration"/>
+                    </Border.GestureRecognizers>
+                    <HorizontalStackLayout Spacing="6">
+                        <Label Text="⏱" 
+                               FontSize="11" 
+                               TextColor="{StaticResource TextMuted}"
+                               VerticalOptions="Center"/>
+                        <Label Text="Duration" 
+                               FontSize="13" 
+                               TextColor="{StaticResource TextSecondary}"
+                               VerticalOptions="Center"/>
+                        <Label x:Name="SortDurationArrow"
+                               Text="" 
+                               FontSize="10" 
+                               TextColor="{StaticResource AccentPrimary}"
+                               VerticalOptions="Center"/>
+                    </HorizontalStackLayout>
+                </Border>
+                
+                <!-- Sort by Year -->
+                <Border x:Name="SortYearButton"
+                        StrokeShape="RoundRectangle 16"
+                        BackgroundColor="{StaticResource SurfaceColor}"
+                        Stroke="{StaticResource BorderSubtle}"
+                        StrokeThickness="1"
+                        Padding="14,8">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnSortByYear"/>
+                    </Border.GestureRecognizers>
+                    <HorizontalStackLayout Spacing="6">
+                        <Label Text="📅" 
+                               FontSize="11" 
+                               TextColor="{StaticResource TextMuted}"
+                               VerticalOptions="Center"/>
+                        <Label Text="Year" 
+                               FontSize="13" 
+                               TextColor="{StaticResource TextSecondary}"
+                               VerticalOptions="Center"/>
+                        <Label x:Name="SortYearArrow"
+                               Text="" 
+                               FontSize="10" 
+                               TextColor="{StaticResource AccentPrimary}"
+                               VerticalOptions="Center"/>
+                    </HorizontalStackLayout>
+                </Border>
+                
+                <!-- Sort by Date Added (using Id as proxy) -->
+                <Border x:Name="SortDateAddedButton"
+                        StrokeShape="RoundRectangle 16"
+                        BackgroundColor="{StaticResource SurfaceColor}"
+                        Stroke="{StaticResource BorderSubtle}"
+                        StrokeThickness="1"
+                        Padding="14,8">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnSortByDateAdded"/>
+                    </Border.GestureRecognizers>
+                    <HorizontalStackLayout Spacing="6">
+                        <Label Text="🕐" 
+                               FontSize="11" 
+                               TextColor="{StaticResource TextMuted}"
+                               VerticalOptions="Center"/>
+                        <Label Text="Recent" 
+                               FontSize="13" 
+                               TextColor="{StaticResource TextSecondary}"
+                               VerticalOptions="Center"/>
+                        <Label x:Name="SortDateAddedArrow"
+                               Text="" 
+                               FontSize="10" 
+                               TextColor="{StaticResource AccentPrimary}"
+                               VerticalOptions="Center"/>
+                    </HorizontalStackLayout>
+                </Border>
+                
+            </HorizontalStackLayout>
+        </ScrollView>
+
+        <!-- MUSIC LIST -->
+        <ScrollView 
+            Grid.Row="3"
+            x:Name="MusicScrollView"
+            BackgroundColor="Transparent"
+            Scrolled="OnMusicListScrolled">
+            
+            <VerticalStackLayout 
+                x:Name="MusicCollection"
+                Spacing="8"
+                Padding="16,0"
+                BindableLayout.ItemsSource="{Binding MusicItems}">
+                
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="models:MusicModel">
+                        <Border x:Name="CardBorder"
+                                StrokeShape="RoundRectangle 16"
+                                BackgroundColor="{StaticResource CardBackground}"
+                                Stroke="Transparent"
+                                Padding="0"
+                                HeightRequest="72"
+                                AnchorX="0.5"
+                                AnchorY="0.5">
+                            
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.SelectMusicCommand}"
+                                                      CommandParameter="{Binding}"/>
+                            </Border.GestureRecognizers>
+                            
+                            <!-- Playing Highlight Glow Border -->
+                            <Border.Triggers>
+                                <DataTrigger TargetType="Border" Binding="{Binding IsPlaying}" Value="True">
+                                    <Setter Property="BackgroundColor" Value="#1A00E5C7"/>
+                                    <Setter Property="Stroke" Value="{StaticResource AccentPrimary}"/>
+                                    <Setter Property="StrokeThickness" Value="1.5"/>
+                                </DataTrigger>
+                            </Border.Triggers>
+                            
+                            <Grid ColumnDefinitions="72, *, Auto" Padding="0">
+                                
+                                <!-- Album Art Thumbnail with Now Playing Overlay -->
+                                <Grid Grid.Column="0">
+                                    <Border StrokeShape="RoundRectangle 12,0,0,12"
+                                            BackgroundColor="{StaticResource SurfaceColor}"
+                                            Stroke="Transparent">
+                                        <Image Source="{Binding AlbumArtUri}"
+                                               Aspect="AspectFill"
+                                               WidthRequest="72"
+                                               HeightRequest="72"/>
+                                    </Border>
+                                    
+                                    <!-- Now Playing Overlay -->
+                                    <Border StrokeShape="RoundRectangle 12,0,0,12"
+                                            BackgroundColor="#CC0A0A0C"
+                                            Stroke="Transparent"
+                                            IsVisible="{Binding IsPlaying}">
+                                        <HorizontalStackLayout HorizontalOptions="Center" 
+                                                               VerticalOptions="Center"
+                                                               Spacing="3">
+                                            <BoxView WidthRequest="3" 
+                                                     HeightRequest="14"
+                                                     Color="{StaticResource AccentPrimary}"
+                                                     CornerRadius="1.5"/>
+                                            <BoxView WidthRequest="3" 
+                                                     HeightRequest="20"
+                                                     Color="{StaticResource AccentPrimary}"
+                                                     CornerRadius="1.5"/>
+                                            <BoxView WidthRequest="3" 
+                                                     HeightRequest="10"
+                                                     Color="{StaticResource AccentPrimary}"
+                                                     CornerRadius="1.5"/>
+                                            <BoxView WidthRequest="3" 
+                                                     HeightRequest="16"
+                                                     Color="{StaticResource AccentPrimary}"
+                                                     CornerRadius="1.5"/>
+                                        </HorizontalStackLayout>
+                                    </Border>
+                                </Grid>
+                                
+                                <!-- Track Info -->
+                                <VerticalStackLayout Grid.Column="1" 
+                                                     VerticalOptions="Center" 
+                                                     Spacing="4"
+                                                     Padding="16,0">
+                                    <HorizontalStackLayout Spacing="8">
+                                        <Label Text="{Binding Title}" 
+                                               Style="{StaticResource CardTitle}"
+                                               MaxLines="1"
+                                               LineBreakMode="TailTruncation">
+                                            <Label.Triggers>
+                                                <DataTrigger TargetType="Label" Binding="{Binding IsPlaying}" Value="True">
+                                                    <Setter Property="TextColor" Value="{StaticResource AccentPrimary}"/>
+                                                </DataTrigger>
+                                            </Label.Triggers>
+                                        </Label>
+                                    </HorizontalStackLayout>
+                                    <Label Text="{Binding Artist}" 
+                                           Style="{StaticResource CardSubtitle}"
+                                           MaxLines="1"/>
+                                </VerticalStackLayout>
+                                
+                                <!-- Duration Display (when not playing) -->
+                                <Label Grid.Column="2"
+                                       Text="{Binding DurationFormatted}"
+                                       FontSize="12"
+                                       TextColor="{StaticResource TextMuted}"
+                                       VerticalOptions="Center"
+                                       HorizontalOptions="End"
+                                       Margin="0,0,16,0"
+                                       IsVisible="{Binding IsPlaying, Converter={toolkit:InvertedBoolConverter}}"/>
+                                
+                                <!-- Now Playing Badge (when playing) -->
+                                <Border Grid.Column="2" 
+                                        StrokeShape="RoundRectangle 16"
+                                        BackgroundColor="{StaticResource AccentPrimary}"
+                                        Stroke="Transparent"
+                                        HeightRequest="32"
+                                        WidthRequest="32"
+                                        Margin="0,0,16,0"
+                                        VerticalOptions="Center"
+                                        IsVisible="{Binding IsPlaying}">
+                                    <Label Text="♪" 
+                                           FontSize="14"
+                                           TextColor="#0A0A0C"
+                                           HorizontalOptions="Center"
+                                           VerticalOptions="Center"/>
+                                </Border>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+        </ScrollView>
+        
+        <!-- Empty State Overlay -->
+        <VerticalStackLayout Grid.Row="3"
+                             x:Name="EmptyStateContainer"
+                             VerticalOptions="Center" 
+                             HorizontalOptions="Center"
+                             Spacing="16"
+                             Padding="40"
+                             IsVisible="False">
+            <Label x:Name="EmptyStateIcon" Text="🎵" FontSize="48" HorizontalOptions="Center"/>
+            <Label x:Name="EmptyStateTitle"
+                   Text="No tracks yet" 
+                   FontSize="18" 
+                   FontFamily="OpenSansSemibold"
+                   TextColor="{StaticResource TextPrimary}"
+                   HorizontalOptions="Center"/>
+            <Label x:Name="EmptyStateSubtitle"
+                   Text="Your music library is empty" 
+                   FontSize="14" 
+                   TextColor="{StaticResource TextMuted}"
+                   HorizontalOptions="Center"/>
+        </VerticalStackLayout>
+
+        <!-- MINI PLAYER BAR -->
+        <Border Grid.Row="4" 
+                x:Name="MiniPlayerBar"
+                StrokeShape="RoundRectangle 20,20,0,0"
+                BackgroundColor="{StaticResource BackgroundLight}"
+                Stroke="Transparent"
+                Padding="0"
+                Margin="0"
+                IsVisible="{Binding PlaybackService.HasMetadata}">
+            
+            <Border.Shadow>
+                <Shadow Brush="Black" 
+                        Offset="0,-4" 
+                        Radius="24" 
+                        Opacity="0.3"/>
+            </Border.Shadow>
+            
+            <Border.GestureRecognizers>
+                <TapGestureRecognizer Tapped="OpenPlayerPage" />
+            </Border.GestureRecognizers>
+            
+            <Grid RowDefinitions="Auto, Auto" Padding="0">
+                
+                <!-- Progress Bar (thin line at top) -->
+                <BoxView Grid.Row="0" 
+                         HeightRequest="2" 
+                         BackgroundColor="{StaticResource AccentPrimary}"
+                         HorizontalOptions="Start"
+                         WidthRequest="120"
+                         Opacity="0.8"/>
+                
+                <!-- Player Content -->
+                <Grid Grid.Row="1" 
+                      ColumnDefinitions="60, *, Auto" 
+                      Padding="16,12,16,28"
+                      ColumnSpacing="12">
+                    
+                    <!-- Album Art -->
+                    <Border StrokeShape="RoundRectangle 10"
+                            BackgroundColor="{StaticResource SurfaceColor}"
+                            Stroke="Transparent"
+                            HeightRequest="48"
+                            WidthRequest="48">
+                        <Image Source="{Binding PlaybackService.CurrentMusic.AlbumArtUri}"
+                               Aspect="AspectFill"/>
+                    </Border>
+                    
+                    <!-- Track Info -->
+                    <VerticalStackLayout Grid.Column="1" 
+                                         VerticalOptions="Center" 
+                                         Spacing="2">
+                        <Label Text="{Binding PlaybackService.CurrentMusic.Title}" 
+                               TextColor="{StaticResource TextPrimary}" 
+                               FontFamily="OpenSansSemibold"
+                               FontSize="14"
+                               LineBreakMode="TailTruncation"
+                               MaxLines="1"/>
+                        <Label Text="{Binding PlaybackService.CurrentMusic.Artist}" 
+                               TextColor="{StaticResource TextMuted}" 
+                               FontSize="12"
+                               LineBreakMode="TailTruncation"
+                               MaxLines="1"/>
+                    </VerticalStackLayout>
+                    
+                    <!-- Play/Pause Button -->
+                    <Border Grid.Column="2"
+                            x:Name="MiniPlayerPlayButton"
+                            StrokeShape="RoundRectangle 24"
+                            BackgroundColor="{StaticResource AccentPrimary}"
+                            Stroke="Transparent"
+                            HeightRequest="48"
+                            WidthRequest="48">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnTogglePlayBar"/>
+                        </Border.GestureRecognizers>
+                        <Image x:Name="MiniPlayerPlayIcon"
+                               Source="iconplay.png" 
+                               HeightRequest="18"
+                               WidthRequest="18"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center">
+                            <Image.Behaviors>
+                                <toolkit:IconTintColorBehavior TintColor="#0A0A0C"/>
+                            </Image.Behaviors>
+                        </Image>
+                    </Border>
+                </Grid>
+            </Grid>
+        </Border>
+    </Grid>
+
+</ContentPage>

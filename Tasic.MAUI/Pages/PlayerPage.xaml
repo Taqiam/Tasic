@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Tasic.MAUI.Pages.PlayerPage"
+             xmlns:models="clr-namespace:Tasic.MAUI.Models"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             BackgroundColor="{StaticResource BackgroundDark}"
+             Shell.NavBarIsVisible="False">
+
+    <Grid RowDefinitions="Auto, *, Auto, Auto, Auto" Padding="0">
+        
+        <!-- HEADER WITH BACK BUTTON -->
+        <Grid Grid.Row="0" Padding="16,48,16,0" ColumnDefinitions="Auto, *">
+            
+            <!-- Back Button -->
+            <Border x:Name="BackButton"
+                    StrokeShape="RoundRectangle 16"
+                    BackgroundColor="{StaticResource SurfaceColor}"
+                    Stroke="Transparent"
+                    HeightRequest="44"
+                    WidthRequest="44"
+                    Opacity="0.9">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnBackClicked"/>
+                </Border.GestureRecognizers>
+                <Image Source="iconback.png" 
+                       HeightRequest="20"
+                       WidthRequest="20"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center">
+                    <Image.Behaviors>
+                        <toolkit:IconTintColorBehavior TintColor="{StaticResource AccentPrimary}"/>
+                    </Image.Behaviors>
+                </Image>
+            </Border>
+            
+            <!-- Now Playing Label -->
+            <Label Grid.Column="1" 
+                   Text="NOW PLAYING" 
+                   FontSize="11" 
+                   FontFamily="OpenSansSemibold"
+                   TextColor="{StaticResource TextMuted}"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center"
+                   CharacterSpacing="2"/>
+        </Grid>
+
+        <!-- ALBUM ART WITH ENHANCED GLOW EFFECT -->
+        <Grid Grid.Row="1" VerticalOptions="Center" HorizontalOptions="Center" Margin="40,20">
+            
+            <!-- Outer Glow Layer (larger, softer) -->
+            <BoxView x:Name="AlbumGlowOuter"
+                     HeightRequest="320"
+                     WidthRequest="320"
+                     CornerRadius="160"
+                     BackgroundColor="{StaticResource AccentPrimary}"
+                     Opacity="0.08"
+                     HorizontalOptions="Center"
+                     VerticalOptions="Center"
+                     Scale="1.2"/>
+            
+            <!-- Inner Glow Layer (brighter, focused) -->
+            <BoxView x:Name="AlbumGlow"
+                     HeightRequest="280"
+                     WidthRequest="280"
+                     CornerRadius="140"
+                     BackgroundColor="{StaticResource AccentPrimary}"
+                     Opacity="0.18"
+                     HorizontalOptions="Center"
+                     VerticalOptions="Center"
+                     Scale="1.1"/>
+            
+            <!-- Album Art Container using Frame -->
+            <Frame x:Name="AlbumFrame"
+                   CornerRadius="24"
+                   BackgroundColor="{StaticResource SurfaceColor}"
+                   BorderColor="{StaticResource BorderSubtle}"
+                   HasShadow="True"
+                   Padding="0"
+                   HeightRequest="280"
+                   WidthRequest="280"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center"
+                   IsClippedToBounds="True">
+                
+                <Grid>
+                    <!-- Album Image -->
+                    <Image x:Name="albumImage"
+                           Aspect="AspectFill"
+                           HeightRequest="280"
+                           WidthRequest="280"/>
+                    
+                    <!-- Subtle Overlay for depth -->
+                    <BoxView BackgroundColor="{StaticResource BackgroundDark}" 
+                             Opacity="0.05"/>
+                </Grid>
+            </Frame>
+        </Grid>
+
+        <!-- TRACK INFO -->
+        <VerticalStackLayout Grid.Row="2" Spacing="8" Padding="32,0" HorizontalOptions="Center">
+            <Label x:Name="lblTitle" 
+                   Style="{StaticResource TrackTitle}"
+                   HorizontalOptions="Center"
+                   MaxLines="2"
+                   LineBreakMode="TailTruncation"/>
+            <Label x:Name="lblAtrist" 
+                   Style="{StaticResource ArtistLabel}"
+                   HorizontalOptions="Center"/>
+        </VerticalStackLayout>
+
+        <!-- PROGRESS SLIDER -->
+        <Grid Grid.Row="3" Padding="32,24" RowDefinitions="Auto, Auto" RowSpacing="8">
+            
+            <!-- Custom Slider Track -->
+            <Grid Grid.Row="0" HeightRequest="6">
+                <!-- Background Track -->
+                <Border StrokeShape="RoundRectangle 3"
+                        BackgroundColor="{StaticResource SurfaceColor}"
+                        Stroke="Transparent"
+                        HeightRequest="6"/>
+                
+                <!-- Progress Track -->
+                <Border x:Name="ProgressFill"
+                        StrokeShape="RoundRectangle 3"
+                        BackgroundColor="{StaticResource AccentPrimary}"
+                        Stroke="Transparent"
+                        HeightRequest="6"
+                        HorizontalOptions="Start"
+                        WidthRequest="100"/>
+            </Grid>
+            
+            <!-- Actual Slider (invisible, for interaction) -->
+            <Slider Grid.Row="0"
+                    x:Name="MusicSlider"
+                    Minimum="0"
+                    DragStarted="OnSliderDragStarted"
+                    DragCompleted="OnSliderDragCompleted"
+                    MinimumTrackColor="Transparent"
+                    MaximumTrackColor="Transparent"
+                    ThumbColor="{StaticResource AccentPrimary}"/>
+            
+            <!-- Time Labels -->
+            <Grid Grid.Row="1" ColumnDefinitions="*, *">
+                <Label x:Name="lblCurrentTime"
+                       Text="0:00" 
+                       FontSize="12" 
+                       TextColor="{StaticResource TextMuted}"
+                       HorizontalOptions="Start"/>
+                <Label x:Name="lblDuration"
+                       Text="0:00" 
+                       FontSize="12" 
+                       TextColor="{StaticResource TextMuted}"
+                       Grid.Column="1"
+                       HorizontalOptions="End"/>
+            </Grid>
+        </Grid>
+
+        <!-- PLAYBACK CONTROLS -->
+        <HorizontalStackLayout Grid.Row="4" 
+                               Padding="0,0,0,48"
+                               Spacing="32"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center">
+            
+            <!-- Previous Button -->
+            <Border x:Name="PreviousButton"
+                    StrokeShape="RoundRectangle 28"
+                    BackgroundColor="{StaticResource SurfaceColor}"
+                    Stroke="Transparent"
+                    HeightRequest="56"
+                    WidthRequest="56"
+                    VerticalOptions="Center">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnPreviousClicked"/>
+                </Border.GestureRecognizers>
+                <Image Source="iconrewind.png" 
+                       HeightRequest="24"
+                       WidthRequest="24"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center">
+                    <Image.Behaviors>
+                        <toolkit:IconTintColorBehavior TintColor="{StaticResource AccentPrimary}"/>
+                    </Image.Behaviors>
+                </Image>
+            </Border>
+            
+            <!-- Play/Pause Button -->
+            <Border x:Name="PlayPauseButton"
+                    StrokeShape="RoundRectangle 40"
+                    BackgroundColor="{StaticResource AccentPrimary}"
+                    Stroke="Transparent"
+                    HeightRequest="80"
+                    WidthRequest="80"
+                    VerticalOptions="Center">
+                
+                <Border.Shadow>
+                    <Shadow Brush="{StaticResource AccentPrimary}" 
+                            Offset="0,4" 
+                            Radius="20" 
+                            Opacity="0.4"/>
+                </Border.Shadow>
+                
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnPlayPauseClicked"/>
+                </Border.GestureRecognizers>
+                
+                <Image x:Name="PlayPauseIcon"
+                       Source="iconplay.png"
+                       HeightRequest="32"
+                       WidthRequest="32"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center">
+                    <Image.Behaviors>
+                        <toolkit:IconTintColorBehavior TintColor="#0A0A0C"/>
+                    </Image.Behaviors>
+                </Image>
+            </Border>
+            
+            <!-- Next Button -->
+            <Border x:Name="NextButton"
+                    StrokeShape="RoundRectangle 28"
+                    BackgroundColor="{StaticResource SurfaceColor}"
+                    Stroke="Transparent"
+                    HeightRequest="56"
+                    WidthRequest="56"
+                    VerticalOptions="Center">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnNextClicked"/>
+                </Border.GestureRecognizers>
+                <Image Source="iconfastforward.png" 
+                       HeightRequest="24"
+                       WidthRequest="24"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center">
+                    <Image.Behaviors>
+                        <toolkit:IconTintColorBehavior TintColor="{StaticResource AccentPrimary}"/>
+                    </Image.Behaviors>
+                </Image>
+            </Border>
+        </HorizontalStackLayout>
+        
+        <!-- BACKGROUND GRADIENT OVERLAY (subtle) -->
+        <BoxView Grid.RowSpan="5"
+                 InputTransparent="True"
+                 BackgroundColor="{StaticResource AccentPrimary}"
+                 Opacity="0.02"/>
+    </Grid>
+
+</ContentPage>

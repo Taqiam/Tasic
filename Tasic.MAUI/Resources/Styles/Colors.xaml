@@ -1,0 +1,91 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<ResourceDictionary 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <!-- TASIC DARK MODE - Minimal Modern Music Player Theme              -->
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+
+    <!-- Core Background Colors - Deep, rich blacks -->
+    <Color x:Key="BackgroundDark">#0A0A0C</Color>
+    <Color x:Key="BackgroundMedium">#111114</Color>
+    <Color x:Key="BackgroundLight">#1A1A1F</Color>
+    <Color x:Key="SurfaceColor">#222228</Color>
+    <Color x:Key="SurfaceHover">#2A2A32</Color>
+    <Color x:Key="CardBackground">#16161A</Color>
+
+    <!-- Accent Colors - Vibrant Cyan/Teal -->
+    <Color x:Key="AccentPrimary">#00E5C7</Color>
+    <Color x:Key="AccentSecondary">#00B4A0</Color>
+    <Color x:Key="AccentGlow">#00FFE0</Color>
+    <Color x:Key="AccentMuted">#007A6D</Color>
+
+    <!-- Alternative Accent - Warm Coral (for highlights) -->
+    <Color x:Key="AccentWarm">#FF6B8A</Color>
+    <Color x:Key="AccentWarmMuted">#CC5570</Color>
+
+    <!-- Text Colors -->
+    <Color x:Key="TextPrimary">#FFFFFF</Color>
+    <Color x:Key="TextSecondary">#A0A0B0</Color>
+    <Color x:Key="TextMuted">#606070</Color>
+    <Color x:Key="TextDisabled">#404050</Color>
+
+    <!-- Gradient Colors -->
+    <Color x:Key="GradientStart">#00E5C7</Color>
+    <Color x:Key="GradientEnd">#00B4D4</Color>
+
+    <!-- Status Colors -->
+    <Color x:Key="Success">#00C853</Color>
+    <Color x:Key="Warning">#FFB300</Color>
+    <Color x:Key="Error">#FF5252</Color>
+
+    <!-- Border & Separator Colors -->
+    <Color x:Key="BorderSubtle">#2A2A35</Color>
+    <Color x:Key="BorderMedium">#3A3A48</Color>
+    <Color x:Key="Separator">#1F1F28</Color>
+
+    <!-- Legacy compatibility (keeping old keys) -->
+    <Color x:Key="Primary">#00E5C7</Color>
+    <Color x:Key="PrimaryDark">#00B4A0</Color>
+    <Color x:Key="PrimaryDarkText">#FFFFFF</Color>
+    <Color x:Key="Secondary">#222228</Color>
+    <Color x:Key="SecondaryDarkText">#A0A0B0</Color>
+    <Color x:Key="Tertiary">#00FFE0</Color>
+
+    <Color x:Key="White">#FFFFFF</Color>
+    <Color x:Key="Black">#000000</Color>
+    <Color x:Key="Magenta">#FF6B8A</Color>
+    <Color x:Key="MidnightBlue">#0A0A0C</Color>
+    <Color x:Key="OffBlack">#0A0A0C</Color>
+
+    <Color x:Key="Gray100">#E8E8F0</Color>
+    <Color x:Key="Gray200">#C0C0D0</Color>
+    <Color x:Key="Gray300">#A0A0B0</Color>
+    <Color x:Key="Gray400">#808090</Color>
+    <Color x:Key="Gray500">#606070</Color>
+    <Color x:Key="Gray600">#404050</Color>
+    <Color x:Key="Gray900">#1A1A1F</Color>
+    <Color x:Key="Gray950">#111114</Color>
+
+    <!-- Brushes -->
+    <SolidColorBrush x:Key="PrimaryBrush" Color="{StaticResource AccentPrimary}"/>
+    <SolidColorBrush x:Key="SecondaryBrush" Color="{StaticResource SurfaceColor}"/>
+    <SolidColorBrush x:Key="TertiaryBrush" Color="{StaticResource AccentGlow}"/>
+    <SolidColorBrush x:Key="BackgroundBrush" Color="{StaticResource BackgroundDark}"/>
+    <SolidColorBrush x:Key="SurfaceBrush" Color="{StaticResource SurfaceColor}"/>
+    <SolidColorBrush x:Key="CardBrush" Color="{StaticResource CardBackground}"/>
+
+    <SolidColorBrush x:Key="WhiteBrush" Color="{StaticResource White}"/>
+    <SolidColorBrush x:Key="BlackBrush" Color="{StaticResource Black}"/>
+
+    <SolidColorBrush x:Key="Gray100Brush" Color="{StaticResource Gray100}"/>
+    <SolidColorBrush x:Key="Gray200Brush" Color="{StaticResource Gray200}"/>
+    <SolidColorBrush x:Key="Gray300Brush" Color="{StaticResource Gray300}"/>
+    <SolidColorBrush x:Key="Gray400Brush" Color="{StaticResource Gray400}"/>
+    <SolidColorBrush x:Key="Gray500Brush" Color="{StaticResource Gray500}"/>
+    <SolidColorBrush x:Key="Gray600Brush" Color="{StaticResource Gray600}"/>
+    <SolidColorBrush x:Key="Gray900Brush" Color="{StaticResource Gray900}"/>
+    <SolidColorBrush x:Key="Gray950Brush" Color="{StaticResource Gray950}"/>
+
+</ResourceDictionary>

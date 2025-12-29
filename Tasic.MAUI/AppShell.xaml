@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="Tasic.MAUI.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:Tasic.MAUI"
+    xmlns:pages="clr-namespace:Tasic.MAUI.Pages"
+    Title="Tasic"
+    Shell.NavBarIsVisible="False"
+    Shell.TabBarBackgroundColor="{StaticResource BackgroundMedium}"
+    Shell.TabBarForegroundColor="{StaticResource AccentPrimary}"
+    Shell.TabBarTitleColor="{StaticResource AccentPrimary}"
+    Shell.TabBarUnselectedColor="{StaticResource TextMuted}"
+    BackgroundColor="{StaticResource BackgroundDark}"
+    FlyoutBackgroundColor="{StaticResource BackgroundDark}">
+
+    <Shell.Resources>
+        <ResourceDictionary>
+            <!-- Tab Bar Item Template -->
+            <Style TargetType="TabBar">
+                <Setter Property="Shell.TabBarBackgroundColor" Value="{StaticResource BackgroundMedium}"/>
+            </Style>
+        </ResourceDictionary>
+    </Shell.Resources>
+
+    <TabBar>
+        <Tab Title="Library">
+            <ShellContent
+                Title="Library"
+                ContentTemplate="{DataTemplate pages:MainPage}"
+                Route="MainPage" />
+        </Tab>
+    </TabBar>
+
+</Shell>
