@@ -2,6 +2,9 @@
 
 This is a simple and educational Android **Music Player** app developed by .NET MAUI.
 
+Download apk from [releases](https://github.com/Taqiam/Tasic/releases)
+
+
 <div align="center">
 <table>
 <tr>
