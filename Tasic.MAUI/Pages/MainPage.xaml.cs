@@ -147,21 +147,75 @@ public partial class MainPage : ContentPage, INotifyPropertyChanged
 
     private async void OnRefreshClicked(object sender, EventArgs e)
     {
+        if (MusicStorage.IsLoading) return;
+
         if (sender is Border border)
         {
-            await border.RotateToAsync(360, 500, Easing.CubicOut);
+            _ = AnimateRefreshButton(border);
+        }
+
+        await ForceReloadMusicsAsync();
+    }
+
+    private async Task AnimateRefreshButton(Border border)
+    {
+        while (MusicStorage.IsLoading)
+        {
+            await border.RotateToAsync(360, 600, Easing.Linear);
             border.Rotation = 0;
         }
-        await LoadMusicsAsync();
     }
 
     private async Task LoadMusicsAsync()
     {
-        await MusicStorage.LoadMusics();
-        _originalOrder = [.. MusicStorage.Musics];
-        _currentList = [.. MusicStorage.Musics];
-        ApplyFiltersAndSort();
-        UpdateNowPlayingState();
+        ShowLoading(true);
+
+        try
+        {
+            await MusicStorage.LoadMusicsAsync();
+            await MainThread.InvokeOnMainThreadAsync(() =>
+            {
+                _originalOrder = [.. MusicStorage.Musics];
+                _currentList = [.. MusicStorage.Musics];
+                ApplyFiltersAndSort();
+                UpdateNowPlayingState();
+            });
+        }
+        finally
+        {
+            ShowLoading(false);
+        }
+    }
+
+    private async Task ForceReloadMusicsAsync()
+    {
+        ShowLoading(true);
+
+        try
+        {
+            await MusicStorage.ForceReloadMusicsAsync();
+            await MainThread.InvokeOnMainThreadAsync(() =>
+            {
+                _originalOrder = [.. MusicStorage.Musics];
+                _currentList = [.. MusicStorage.Musics];
+                ApplyFiltersAndSort();
+                UpdateNowPlayingState();
+            });
+        }
+        finally
+        {
+            ShowLoading(false);
+        }
+    }
+
+    private void ShowLoading(bool isLoading)
+    {
+        MainThread.BeginInvokeOnMainThread(() =>
+        {
+            LoadingOverlay.IsVisible = isLoading;
+            MusicScrollView.IsVisible = !isLoading && MusicItems.Count > 0;
+            EmptyStateContainer.IsVisible = !isLoading && MusicItems.Count == 0;
+        });
     }
 
     private void UpdateNowPlayingState()

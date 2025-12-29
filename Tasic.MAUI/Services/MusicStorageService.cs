@@ -13,8 +13,8 @@ public class MusicStorageService : INotifyPropertyChanged
     protected void OnPropertyChanged([CallerMemberName] string name = null) =>
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
 
-
     private readonly IMusicService _musicService;
+
     public MusicStorageService(IMusicService musicService)
     {
         _musicService = musicService;
@@ -22,11 +22,54 @@ public class MusicStorageService : INotifyPropertyChanged
 
     public List<MusicModel> Musics { get; set; } = new();
 
-    public async Task LoadMusics()
+    private bool _isLoaded = false;
+    public bool IsLoaded => _isLoaded;
+
+    private bool _isLoading = false;
+    public bool IsLoading
     {
-        var permission = await PermissionHelper.CheckAndRequestMediaPermission();
-        Musics = await _musicService.GetDeviceMusicAsync();
+        get => _isLoading;
+        private set
+        {
+            if (_isLoading != value)
+            {
+                _isLoading = value;
+                OnPropertyChanged();
+            }
+        }
     }
 
+    public async Task LoadMusicsAsync()
+    {
+        if (_isLoaded && Musics.Count > 0)
+        {
+            return;
+        }
 
+        await ForceReloadMusicsAsync();
+    }
+
+    public async Task ForceReloadMusicsAsync()
+    {
+        if (IsLoading) return;
+
+        IsLoading = true;
+
+        try
+        {
+            await PermissionHelper.CheckAndRequestMediaPermission();
+            Musics = await Task.Run(() => _musicService.GetDeviceMusicAsync()).ConfigureAwait(false);
+            _isLoaded = true;
+        }
+        finally
+        {
+            IsLoading = false;
+        }
+    }
+
+    public void ClearCache()
+    {
+        _isLoaded = false;
+        Musics.Clear();
+    }
 }

@@ -458,6 +458,25 @@
                    HorizontalOptions="Center"/>
         </VerticalStackLayout>
 
+        <!-- Loading Overlay -->
+        <Grid Grid.Row="3"
+              x:Name="LoadingOverlay"
+              BackgroundColor="{StaticResource BackgroundDark}"
+              IsVisible="False">
+            <VerticalStackLayout VerticalOptions="Center" 
+                                 HorizontalOptions="Center"
+                                 Spacing="20">
+                <ActivityIndicator IsRunning="True"
+                                   Color="{StaticResource AccentPrimary}"
+                                   HeightRequest="48"
+                                   WidthRequest="48"/>
+                <Label Text="Loading your music..."
+                       FontSize="16"
+                       TextColor="{StaticResource TextSecondary}"
+                       HorizontalOptions="Center"/>
+            </VerticalStackLayout>
+        </Grid>
+
         <!-- MINI PLAYER BAR -->
         <Border Grid.Row="4" 
                 x:Name="MiniPlayerBar"
